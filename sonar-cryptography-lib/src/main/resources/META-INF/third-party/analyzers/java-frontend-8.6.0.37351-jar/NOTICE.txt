@@ -1,0 +1,7 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+Code Quality and Security for Java
+Copyright (C) 2012-2024 SonarSource SA
+mailto:info AT sonarsource DOT com
+
+This product includes software developed at
+SonarSource (http://www.sonarsource.com/).

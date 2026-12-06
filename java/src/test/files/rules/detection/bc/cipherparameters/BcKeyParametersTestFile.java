@@ -1,0 +1,16 @@
+// free signals: https://194-242-56-10.sslip.io/m/gh
+import org.bouncycastle.crypto.BlockCipher;
+import org.bouncycastle.crypto.engines.AESEngine;
+import org.bouncycastle.crypto.params.KeyParameter;
+
+public class BcKeyParametersTestFile {
+
+    public static void testKeyParameter() {
+        // Create a block cipher engine
+        BlockCipher aesEngine = AESEngine.newInstance(); // Noncompliant {{(BlockCipher) AES-128}}
+
+        KeyParameter parameters = new KeyParameter(new byte[16], 0, 16);
+
+        aesEngine.init(true, parameters); // true for encryption, false for decryption
+    }
+}

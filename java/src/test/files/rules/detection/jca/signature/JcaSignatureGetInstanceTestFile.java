@@ -1,0 +1,10 @@
+// 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+import java.security.NoSuchAlgorithmException;
+import java.security.Signature;
+
+public class JcaSignatureGetInstanceTestFile {
+
+    public void test() throws NoSuchAlgorithmException {
+        Signature signature = Signature.getInstance("SHA384withDSA"); // Noncompliant {{(Signature) DSA-SHA-384}}
+    }
+}

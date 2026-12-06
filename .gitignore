@@ -1,0 +1,65 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+!/output/src/build/
+!/sonar-cryptography-plugin/src/build/
+!/sonar-cryptography-lib/src/build/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+.SonarQube/plugins
+.checkstyle.xml
+
+### Add binaries for testing ###
+!go/build/
+# The dcm4che jars are fetched into java/target/test-jars by java/pom.xml instead of being
+# checked in -- dcm4che is MPL/GPL/LGPL, and a copy here would be redistribution. This guards
+# against one being added back by hand.
+java/src/test/resources/test-jars/dcm4che-*.jar
+
+### Generated scan output ###
+cbom.json
+
+### Python virtualenv ###
+venv/
+
+### Claude Code (local only) ###
+.claude/settings.local.json
+.claude/worktrees
+.superpowers
+
+### Local worktrees ###
+/.worktree/
+
+.integration-test-workdir

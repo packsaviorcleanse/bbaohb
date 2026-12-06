@@ -1,0 +1,421 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>com.ibm</groupId>
+    <artifactId>sonar-cryptography</artifactId>
+    <packaging>pom</packaging>
+
+    <modules>
+        <module>mapper</module>
+        <module>java</module>
+        <module>python</module>
+        <module>go</module>
+        <module>csharp</module>
+        <module>cpp</module>
+        <module>engine</module>
+        <module>output</module>
+        <module>enricher</module>
+        <module>sonar-cryptography-plugin</module>
+        <module>rules</module>
+    </modules>
+
+    <version>2.0.0-SNAPSHOT</version>
+    <name>sonar-cryptography</name>
+    <organization>
+        <name>cbomkit</name>
+        <url>https://github.com/cbomkit</url>
+    </organization>
+    <licenses>
+        <license>
+            <name>Apache-2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <properties>
+        <maven.compiler.release>21</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- JUnit tags excluded from the default build; clear via -DexcludedGroups= to run them. -->
+        <excludedGroups>performance</excludedGroups>
+
+        <cyclonedx-maven-plugin.version>2.9.2</cyclonedx-maven-plugin.version>
+        <checkstyle.version>10.15.0</checkstyle.version>
+
+        <sonar.version>26.12.0.136340</sonar.version>
+        <!-- Scanner Engine version shipped with SonarQube 26.12. -->
+        <sonar.scanner.engine.version>13.23.0.7057</sonar.scanner.engine.version>
+        <!-- Minimum Plugin API supplied by SonarQube 26.1. -->
+        <sonar.minVersion>13.4.3.4290</sonar.minVersion>
+        <sonar.plugin.api.version>13.11.0.4459</sonar.plugin.api.version>
+        <!-- Compile and test against the minimum Java and Python analyzers declared in the plugin manifest. -->
+        <sonar.java.version>8.22.0.41895</sonar.java.version>
+        <sonar.python.version>5.14.2.29072</sonar.python.version>
+        <sonar.go.version>1.49.0.9582</sonar.go.version>
+        <!-- These revisions are only for source redistribution and the third-party notice.
+             The public snapshot was verified against the Maven Java sources and native sources. -->
+        <sonar.go.source.revision>6c0e748647b857e62ef7ada3f8da549193497af3</sonar.go.source.revision>
+        <sonar.go.source.origin-revision>f3885eace49d3edad8233e3657697b14624b0333</sonar.go.source.origin-revision>
+        <sonar.go.implementation-build>24acb6b6ff3d3ec110970086d3b87281d6fb5894</sonar.go.implementation-build>
+        <sonar.go.native.build-revision>75a8242d114d980dc1c1f1c7012f2a1ab70b6d3e</sonar.go.native.build-revision>
+        <sonar.analyzer-commons.version>2.30.0.5193</sonar.analyzer-commons.version>
+        <!-- sonar-cxx is not published to Maven Central. JitPack builds this upstream
+             pre-release tag; the cpp module declares the repository. -->
+        <sonar.cxx.version>cxx-2.4.0-beta.1</sonar.cxx.version>
+        <!-- The sonar-cxx release a C/C++ plugin requires on the server: 2.4.0 added the symbol
+             table and the custom rule repositories the C/C++ checks use. -->
+        <sonar.cxx.plugin.version>2.4.0</sonar.cxx.plugin.version>
+
+        <google-java-format.version>2.0.0</google-java-format.version>
+    </properties>
+
+    <distributionManagement>
+        <repository>
+            <id>github</id>
+            <name>GitHub Packages</name>
+            <url>https://maven.pkg.github.com/cbomkit/sonar-cryptography</url>
+        </repository>
+    </distributionManagement>
+
+    <dependencyManagement>
+      <dependencies>
+        <dependency>
+          <groupId>org.apache.commons</groupId>
+          <artifactId>commons-lang3</artifactId>
+          <version>3.22.0</version>
+        </dependency>
+        <dependency>
+          <groupId>org.junit</groupId>
+          <artifactId>junit-bom</artifactId>
+          <version>6.1.3</version>
+          <type>pom</type>
+          <scope>import</scope>
+        </dependency>
+        <dependency>
+          <groupId>ch.qos.logback</groupId>
+          <artifactId>logback-core</artifactId>
+          <version>1.6.8</version>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>ch.qos.logback</groupId>
+          <artifactId>logback-classic</artifactId>
+          <version>1.6.3</version>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-api</artifactId>
+          <version>2.0.18</version>
+        </dependency>
+        <dependency>
+          <groupId>org.sonarsource.analyzer-commons</groupId>
+          <artifactId>sonar-analyzer-test-commons</artifactId>
+          <version>${sonar.analyzer-commons.version}</version>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.sonarsource.scanner.engine</groupId>
+          <artifactId>plugin-api-scanner-impl</artifactId>
+          <version>${sonar.scanner.engine.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.sonarsource.scanner.engine</groupId>
+          <artifactId>sensor-test-fixtures</artifactId>
+          <version>${sonar.scanner.engine.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.sonarsource.java</groupId>
+          <artifactId>sonar-java-plugin</artifactId>
+          <version>${sonar.java.version}</version>
+          <exclusions>
+            <exclusion>
+              <groupId>org.apache.tomcat.embed</groupId>
+              <artifactId>*</artifactId>
+            </exclusion>
+          </exclusions>
+        </dependency>
+        <dependency>
+          <groupId>org.sonarsource.python</groupId>
+          <artifactId>sonar-python-plugin</artifactId>
+          <version>${sonar.python.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>org.sonarsource.go</groupId>
+          <artifactId>sonar-go-plugin</artifactId>
+          <version>${sonar.go.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.github.SonarOpenCommunity.sonar-cxx</groupId>
+          <artifactId>cxx-squid</artifactId>
+          <version>${sonar.cxx.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.github.SonarOpenCommunity.sonar-cxx</groupId>
+          <artifactId>cxx-squid-bridge</artifactId>
+          <version>${sonar.cxx.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.github.SonarOpenCommunity.sonar-cxx</groupId>
+          <artifactId>sslr-core</artifactId>
+          <version>${sonar.cxx.version}</version>
+        </dependency>
+        <dependency>
+          <groupId>com.github.SonarOpenCommunity.sonar-cxx</groupId>
+          <artifactId>sonar-cxx-plugin</artifactId>
+          <version>${sonar.cxx.version}</version>
+        </dependency>
+      </dependencies>
+    </dependencyManagement>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.google.code.findbugs</groupId>
+            <artifactId>jsr305</artifactId>
+            <version>3.0.2</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.sonarsource.api.plugin</groupId>
+            <artifactId>sonar-plugin-api</artifactId>
+            <version>${sonar.plugin.api.version}</version>
+            <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.google.code.gson</groupId>
+            <artifactId>gson</artifactId>
+            <version>2.13.2</version>
+        </dependency>
+        <!-- unit tests -->
+        <dependency>
+            <groupId>org.sonarsource.sonarqube</groupId>
+            <artifactId>sonar-plugin-api-impl</artifactId>
+            <version>${sonar.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.sonarsource.api.plugin</groupId>
+            <artifactId>sonar-plugin-api-test-fixtures</artifactId>
+            <version>${sonar.plugin.api.version}</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-api</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter-params</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-launcher</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.27.7</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <version>5.23.0</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>3.7.0</version>
+                <executions>
+                    <execution>
+                        <id>require-build-jdk</id>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[21,)</version>
+                                    <message>Maven requires JDK 21 or newer to build this project. Set JAVA_HOME to the JDK installation and check it with mvn -version.</message>
+                                </requireJavaVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.6.1</version>
+            <configuration>
+                <excludedGroups>${excludedGroups}</excludedGroups>
+            </configuration>
+            </plugin>
+            <plugin>
+                <groupId>com.diffplug.spotless</groupId>
+                <artifactId>spotless-maven-plugin</artifactId>
+                <version>3.12.0</version>
+                <configuration>
+                    <java>
+                        <includes>
+                            <include>src/main/java/**/*.java</include> <!-- Check application code -->
+                            <include>src/test/java/**/*.java</include> <!-- Check application tests code -->
+                        </includes>
+                        <googleJavaFormat>
+                            <version>${google-java-format.version}</version>
+                            <style>AOSP</style>
+                        </googleJavaFormat>
+                        <importOrder /> <!-- standard import order -->
+                        <removeUnusedImports /> <!-- self-explanatory -->
+                        <formatAnnotations /> <!-- fixes formatting of type annotations -->
+                        <licenseHeader> <!-- specify either content or file, but not both -->
+                            <content>
+/*
+ * Sonar Cryptography Plugin
+ * Copyright (C) $YEAR PQCA
+ *
+ * Licensed to the Apache Software Foundation (ASF) under one or more
+ * contributor license agreements.  See the NOTICE file distributed with
+ * this work for additional information regarding copyright ownership.
+ * The ASF licenses this file to you under the Apache License, Version 2.0
+ * (the "License"); you may not use this file except in compliance with
+ * the License.  You may obtain a copy of the License at
+ *
+ *      http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+                            </content>  <!-- or <file>${project.basedir}/license-header</file> -->
+                        </licenseHeader>
+                    </java>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>apply</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-checkstyle-plugin</artifactId>
+                <version>3.6.0</version>
+                <configuration>
+                    <includeResources>false</includeResources>
+                    <includeTestResources>false</includeTestResources>
+                    <excludes>**/antlr/**</excludes>
+                    <checkstyleRules>
+                        <module name="Checker">
+                            <property name="localeLanguage" value="en"/>
+                            <module name="TreeWalker">
+                                <module name="IllegalImport"/>
+                                <module name="RedundantImport"/>
+                                <module name="UnusedImports"/>
+                                <module name="PackageName">
+                                    <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+                                </module>
+                                <module name="FinalClass"/>
+                                <module name="MissingOverride"/>
+                                <module name="AvoidDoubleBraceInitialization"/>
+                                <module name="AvoidEscapedUnicodeCharacters"/>
+                                <module name="BooleanExpressionComplexity">
+                                    <property name="max" value="5"/>
+                                </module>
+                                <module name="DefaultComesLast"/>
+                                <module name="FallThrough"/>
+                                <module name="HideUtilityClassConstructor"/>
+                                <module name="InnerAssignment"/>
+                                <module name="LambdaParameterName">
+                                    <property name="format" value="^[a-z]([a-zA-Z0-9]+)*$"/>
+                                </module>
+                                <module name="OneStatementPerLine"/>
+                                <module name="UnusedLocalVariable"/>
+                            </module>
+                        </module>
+                    </checkstyleRules>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.cyclonedx</groupId>
+                <version>${cyclonedx-maven-plugin.version}</version>
+                <artifactId>cyclonedx-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <phase>deploy</phase>
+                        <goals>
+                            <goal>makeAggregateBom</goal>
+                        </goals>
+                    </execution>
+                </executions>
+                <configuration>
+                    <projectType>library</projectType>
+                    <includeBomSerialNumber>true</includeBomSerialNumber>
+                    <includeCompileScope>true</includeCompileScope>
+                    <includeProvidedScope>true</includeProvidedScope>
+                    <includeRuntimeScope>true</includeRuntimeScope>
+                    <includeSystemScope>false</includeSystemScope>
+                    <includeTestScope>false</includeTestScope>
+                    <includeLicenseText>false</includeLicenseText>
+                    <outputReactorProjects>true</outputReactorProjects>
+                    <outputFormat>json</outputFormat>
+                    <outputName>bom</outputName>
+                    <outputDirectory>${project.basedir}/bom/</outputDirectory><!-- usually target, if not redefined in pom.xml -->
+                    <verbose>false</verbose><!-- = ${cyclonedx.verbose} -->
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <profile>
+            <id>sonar-cryptography-lib</id>
+            <properties>
+                <sonar.java.version>8.6.0.37351</sonar.java.version>
+                <sonar.python.version>4.23.0.17664</sonar.python.version>
+                <!-- The library module handles publishing on this profile. -->
+                <maven.deploy.skip>true</maven.deploy.skip>
+            </properties>
+            <modules>
+                <module>sonar-cryptography-lib</module>
+            </modules>
+        </profile>
+    </profiles>
+
+</project>
