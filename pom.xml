@@ -48,7 +48,7 @@
 
         <sonar.version>26.12.0.136340</sonar.version>
         <!-- Scanner Engine version shipped with SonarQube 26.12. -->
-        <sonar.scanner.engine.version>13.23.0.7057</sonar.scanner.engine.version>
+        <sonar.scanner.engine.version>13.27.0.7386</sonar.scanner.engine.version>
         <!-- Minimum Plugin API supplied by SonarQube 26.1. -->
         <sonar.minVersion>13.4.3.4290</sonar.minVersion>
         <sonar.plugin.api.version>13.11.0.4459</sonar.plugin.api.version>
